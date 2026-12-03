@@ -3,6 +3,7 @@ const pianoTracks = globalThis.studyPianoTracks;
 const library = globalThis.studyLongTracks;
 const themes = [
   { ...globalThis.studyOpeningTrack, kind: 'opening' },
+  ...globalThis.studySessions.map(track => ({ ...track, kind: 'sessions' })),
   ...globalThis.studyReadingTracks.map(track => ({ ...track, kind: track.id === 'study-soundboard' ? 'piano' : 'encore' })),
   ...globalThis.studyVarietyTracks.map(track => ({ ...track, kind: 'variety' })),
   ...globalThis.studyEncoreTracks.map(track => ({ ...track, kind: 'encore' })),
@@ -27,7 +28,8 @@ const repeat = control('repeat');
 const musicVolume = control('volume');
 let chapters = [];
 let current = 0;
-const covers = { 'study-soundboard': 'piano-reading-room.png', 'study-platform': 'anime-train.jpg' };
+const covers = {
+  'study-tango': 'cafe.jpg', 'study-ink': 'piano-index.jpg', 'study-soul': 'mix-jazz.jpg', 'study-soundboard': 'piano-reading-room.png', 'study-platform': 'anime-train.jpg' };
 const coverPath = id => 'media/' + (covers[id] ?? id + '.jpg');
 
 let history = [];
@@ -184,6 +186,7 @@ function renderShelf() {
 }
 
 const genres = {
+  'study-tango': 'tango', 'study-ink': 'pentatonic', 'study-soul': 'soul',
   rain: 'piano', cafe: 'jazz', forest: 'acoustic', sea: 'electronic', night: 'electronic',
   'mix-jazz': 'jazz', 'mix-chamber': 'classical', 'mix-electronic': 'electronic',
   'study-bossa': 'jazz', 'study-celtic': 'acoustic', 'study-mallet': 'classical',
