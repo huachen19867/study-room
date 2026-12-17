@@ -2,8 +2,14 @@
 __pycache__/
 *.pyc
 *.part.mp3
+*.part.raw
 /media/*.mp3
 !/media/*-long.mp3
+/media/study-impressionist-long.mp3
+/media/study-ghibli-long.mp3
+/media/study-guqin-long.mp3
+/media/study-lofi-long.mp3
+/media/study-postrock-long.mp3
 /media/*.wav
 !/media/rain-bed.wav
 !/media/waves.wav
