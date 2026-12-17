@@ -8,6 +8,43 @@
 
 在播放键旁选「随机播放」会立即随机起播。每轮把全库听一遍，上一首按实际历史回退，重新打开会恢复随机队列。
 
+## 戏韵国风流行辑
+
+全库现有 **36 首，约 28 小时 18 分钟**。打开页面排在最前的两首是 4 分钟级精品戏韵国风流行单曲，合计 **8 分 51 秒**，可在风格筛选中直接选「戏韵国风」。曲目以真实中式民乐 SoundFont（二胡 `erhu.sf2`、扬琴 `yangqin.sf2`、唢呐 `suona.sf2`）与 GeneralUser GS 协同渲染，使用精细 MIDI 弯音曲线实现二胡/竹笛上滑音、揉弦与戏腔甩腔，配合古筝刮奏、琵琶轮指、板鼓戏腔桥段与大二度升调副歌。
+
+| 曲目 | 时长 | 配器与风格 | 封面 |
+| --- | --- | --- | --- |
+| [画屏惊梦](media/study-qingyi-long.mp3) | 4:16 | 戏韵国风流行 · 真二胡、扬琴、古筝刮奏、板鼓戏腔与唢呐 | [红袖画屏](media/study-qingyi.jpg) |
+| [墨染壁上观](media/study-bishang-long.mp3) | 4:35 | 史诗国风流行 · 真二胡、大提琴、古筝琵琶与现代抒情鼓组 | [丹青壁上](media/study-bishang.jpg) |
+
+重新合成时，除 GeneralUser GS 与 TinySoundFont 0.3.7 外，还需将开源民乐 SoundFont 仓 `study-chinese-sf2`（含 `erhu.sf2`、`yangqin.sf2`、`suona.sf2`）置于 `reference/study-chinese-sf2/`，运行 `python render-guofeng.py <ffmpeg 的路径>` 即可重建 192 kbps MP3 与 [guofeng-tracks.js](guofeng-tracks.js)。两张横幅封面由内置 ImageGen 分别生成并统一裁切至 `1440×810`。
+
+## Astra 辑
+
+开场曲之后就是 Astra 辑，五首共 **3 小时 52 分 05 秒**。每首六章，可以直接跳章，或在「画面」里固定喜欢的封面。
+
+| 曲目 | 时长 | 配器与风格 | 封面 |
+| --- | --- | --- | --- |
+| [睡莲与未干的水彩](media/study-impressionist-astra-long.mp3) | 46:38 | 印象派钢琴与竖琴 · 德彪西调式、长笛与钢片琴 | [睡莲池塘](media/study-impressionist.jpg) |
+| [云端信使的午后](media/study-ghibli-astra-long.mp3) | 46:26 | 治愈管弦室内乐 · 钢琴、大提琴、圆号与木管 | [晴空积云](media/study-ghibli.jpg) |
+| [松风听泉帖](media/study-guqin-astra-long.mp3) | 46:07 | 中式古韵器乐 · 拨弦余韵、竹笛与远磬 | [松风山涧](media/study-guqin.jpg) |
+| [旧磁带与雨夜台灯](media/study-lofi-astra-long.mp3) | 46:12 | 复古 Lo-Fi 爵士 · 暖调电钢、清音吉他与轻刷鼓 | [雨夜台灯](media/study-lofi.jpg) |
+| [天亮前的海岸公路](media/study-postrock-astra-long.mp3) | 46:42 | 清新器乐后摇 · 延迟清音吉他、弦乐与暖贝斯 | [海岸晨光](media/study-postrock.jpg) |
+
+离线播放无需安装依赖。重新合成时使用带 NumPy、SciPy 的 Python、TinySoundFont 0.3.7、GeneralUser GS 和 FFmpeg 9，运行 `python render-astra.py <ffmpeg 的路径>`。脚本仅重建本辑音频和 [章节数据](astra-tracks.js)，不下载或覆盖封面。
+
+## 巴洛克、午夜爵士、地中海、北欧氛围与和风尺八
+
+| 曲目 | 时长与配器 | 封面 |
+| --- | --- | --- |
+| [烛台边的赋格草稿](media/study-baroque-long.mp3) | 46:34，三拍巴洛克室内乐，羽管键琴、大提琴与长笛 | [羽管键琴](media/study-baroque.jpg) |
+| [霓虹熄灭后的转角](media/study-noir-long.mp3) | 47:17，午夜慢速爵士，次中音萨克斯、电钢琴与低音提琴 | [雨夜街角](media/study-noir.jpg) |
+| [石阶尽头的白墙](media/study-mediterranean-long.mp3) | 46:53，六八拍地中海原声，尼龙弦吉他、手风琴与低音 | [圣托里尼白墙](media/study-mediterranean.jpg) |
+| [雪线以上的观测站](media/study-nordic-long.mp3) | 47:10，北欧冷色调氛围，独奏大提琴、缓起弦乐与颤音琴 | [罗弗敦雪山](media/study-nordic.jpg) |
+| [竹帘外的第一阵风](media/study-shakuhachi-long.mp3) | 47:02，都节音阶东亚器乐，尺八、十三弦筝与三味线 | [岚山竹林](media/study-shakuhachi.jpg) |
+
+每首六章，合计约 3 小时 55 分钟。运行 `python render-voyage.py <ffmpeg 的路径>` 会自动定位本地 GeneralUser GS 音色库和 TinySoundFont 环境，并行渲染五首 MP3 并生成 [voyage-tracks.js](voyage-tracks.js)。五张专属横幅封面均取自 Wikimedia Commons 高清实拍并统一缩放至 `media/study-*.jpg`，可在播放器「背景与播放设置」中单独固定。
+
 ## 夜间探戈、五声拨弦与慢速灵魂乐
 
 [舞池收起最后一把椅子](media/study-tango-long.mp3) 以三三二低音配班多钮手风琴。[墨还没有干](media/study-ink-long.mp3) 用筝类音色与笛声轮流演奏五声短句。[唱片翻到没有人声的那面](media/study-soul-long.mp3) 让电钢琴九和弦、清音吉他与电贝斯围绕后拍呼应。三首各约 45 分钟，各有六个可跳转章节。复用下方 GeneralUser GS 和 TinySoundFont 环境，运行 `python render-sessions.py <ffmpeg 的路径>` 可重建录音和索引。
@@ -30,7 +67,7 @@
 
 ## 钢琴独奏辑
 
-双击 [index.html](index.html)，二十四个长篇放在同一张自习歌单，合计约 20 小时 22 分钟。首次打开默认选中《放学铃响之前》，随后按卡片顺序续播。四首钢琴组曲约 3 小时 30 分钟，每首有八个可跳转乐章，并配一张独立照片。可用「背景」把任一照片固定下来，切歌时继续显示。同一浏览器重新打开时会恢复上次曲目、进度和背景，由你点播放再继续。浏览器禁用本地存储时仍可播放。
+双击 [index.html](index.html)，即可打开完整歌单。首次打开默认选中《放学铃响之前》，随后按卡片顺序续播。四首钢琴组曲约 3 小时 30 分钟，每首有八个可跳转乐章，并配一张独立照片。可用「背景」把任一照片固定下来，切歌时继续显示。同一浏览器重新打开时会恢复上次曲目、进度和背景，由你点播放再继续。浏览器禁用本地存储时仍可播放。
 
 | 曲目 | 写法 |
 | --- | --- |

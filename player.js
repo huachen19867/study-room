@@ -2,7 +2,10 @@ const originalThemes = globalThis.studyThemes;
 const pianoTracks = globalThis.studyPianoTracks;
 const library = globalThis.studyLongTracks;
 const themes = [
+  ...globalThis.studyGuofengTracks.map(track => ({ ...track, kind: 'guofeng' })),
   { ...globalThis.studyOpeningTrack, kind: 'opening' },
+  ...globalThis.studyAstraTracks.map(track => ({ ...track, kind: 'astra' })),
+  ...globalThis.studyVoyageTracks.map(track => ({ ...track, kind: 'voyage' })),
   ...globalThis.studySessions.map(track => ({ ...track, kind: 'sessions' })),
   ...globalThis.studyReadingTracks.map(track => ({ ...track, kind: track.id === 'study-soundboard' ? 'piano' : 'encore' })),
   ...globalThis.studyVarietyTracks.map(track => ({ ...track, kind: 'variety' })),
@@ -29,6 +32,8 @@ const musicVolume = control('volume');
 let chapters = [];
 let current = 0;
 const covers = {
+  'study-impressionist-astra': 'study-impressionist.jpg', 'study-ghibli-astra': 'study-ghibli.jpg',
+  'study-guqin-astra': 'study-guqin.jpg', 'study-lofi-astra': 'study-lofi.jpg', 'study-postrock-astra': 'study-postrock.jpg',
   'study-tango': 'cafe.jpg', 'study-ink': 'piano-index.jpg', 'study-soul': 'mix-jazz.jpg', 'study-soundboard': 'piano-reading-room.png', 'study-platform': 'anime-train.jpg' };
 const coverPath = id => 'media/' + (covers[id] ?? id + '.jpg');
 
@@ -186,6 +191,13 @@ function renderShelf() {
 }
 
 const genres = {
+  'study-qingyi': 'guofeng', 'study-bishang': 'guofeng',
+  'study-impressionist-astra': 'classical', 'study-ghibli-astra': 'screen', 'study-guqin-astra': 'pentatonic',
+  'study-lofi-astra': 'jazz', 'study-postrock-astra': 'electronic',
+  'study-impressionist': 'classical', 'study-ghibli': 'screen', 'study-guqin': 'pentatonic',
+  'study-lofi': 'jazz', 'study-postrock': 'electronic',
+  'study-baroque': 'classical', 'study-noir': 'jazz', 'study-mediterranean': 'acoustic',
+  'study-nordic': 'electronic', 'study-shakuhachi': 'pentatonic',
   'study-tango': 'tango', 'study-ink': 'pentatonic', 'study-soul': 'soul',
   rain: 'piano', cafe: 'jazz', forest: 'acoustic', sea: 'electronic', night: 'electronic',
   'mix-jazz': 'jazz', 'mix-chamber': 'classical', 'mix-electronic': 'electronic',
@@ -257,7 +269,7 @@ function select(index, start, position = 0) {
   }
   control('style').textContent = theme.tag + ' · ' + chapters.length + ' 章';
   control('theme').textContent = theme.title;
-  control('track').textContent = (piano ? '钢琴独奏' : theme.kind === 'opening' ? '番剧片头风纯音乐' : theme.kind === 'anime' ? '动画风纯音乐' : '长听版') + ' · ' + clock(theme.seconds);
+  control('track').textContent = (piano ? '钢琴独奏' : theme.kind === 'guofeng' ? '戏韵国风流行单曲' : theme.kind === 'opening' ? '番剧片头风纯音乐' : theme.kind === 'anime' ? '动画风纯音乐' : '长听版') + ' · ' + clock(theme.seconds);
   control('description').textContent = theme.desc;
   setVolumes();
   pendingPosition = position;
